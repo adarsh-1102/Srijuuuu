@@ -435,7 +435,7 @@
             position: absolute;
             left: 5%;
             bottom: 16%;
-            background: rgba(255, 245, 248, 0.9);
+            background: rgba(255, 245, 248, 0.92);
             backdrop-filter: blur(6px);
             padding: clamp(14px, 2.5vw, 26px) clamp(18px, 3vw, 34px);
             border-radius: 18px;
@@ -446,11 +446,34 @@
             text-align: center;
             pointer-events: auto;
             border: 2px solid rgba(255, 180, 200, 0.55);
+            max-width: 90vw;
         }
 
         .tree-card.show {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        @media (max-width: 780px), (orientation: portrait) and (max-width: 900px) {
+            .tree-card {
+                left: 50%;
+                bottom: 5%;
+                transform: translate(-50%, 14px);
+                width: min(440px, 90vw);
+            }
+
+            .tree-card.show {
+                transform: translate(-50%, 0);
+            }
+
+            .tree-card.hide-after-yes {
+                transform: translate(-50%, 14px);
+            }
+
+            .tree-svg {
+                transform: translateX(-50%);
+                height: 76%;
+            }
         }
 
         .tree-card-top {
@@ -612,7 +635,6 @@
             transition: opacity 0.5s ease, transform 0.5s ease;
         }
 
-        /* --- GIFT SCENE --- */
         .gift-scene {
             position: absolute;
             inset: 0;
@@ -678,7 +700,6 @@
             letter-spacing: 0.4px;
         }
 
-        /* --- PETAL CARPET FILL LAYER --- */
         .petal-carpet-layer {
             position: absolute;
             inset: 0;
@@ -749,7 +770,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* --- OPEN BUTTON DEAD CENTER --- */
         .open-stage-btn {
             position: fixed;
             top: 50%;
@@ -811,7 +831,6 @@
             opacity: 1;
         }
 
-        /* --- DIAGONALLY PLACED, STYLED PHOTO FRAMES --- */
         .ugly-frames-wrap {
             position: fixed;
             inset: 0;
@@ -941,7 +960,6 @@
             opacity: 1;
         }
 
-        /* --- PETAL WALL SPLIT REVEAL --- */
         .petal-split-wrap {
             position: fixed;
             inset: 0;
@@ -969,13 +987,8 @@
             will-change: transform;
         }
 
-        .petal-half.left {
-            left: 0;
-        }
-
-        .petal-half.right {
-            right: 0;
-        }
+        .petal-half.left { left: 0; }
+        .petal-half.right { right: 0; }
 
         .petal-half-inner {
             position: absolute;
@@ -989,14 +1002,8 @@
             -webkit-backface-visibility: hidden;
         }
 
-        .petal-half.left .petal-half-inner {
-            left: 0;
-        }
-
-        .petal-half.right .petal-half-inner {
-            right: 0;
-            left: auto;
-        }
+        .petal-half.left .petal-half-inner { left: 0; }
+        .petal-half.right .petal-half-inner { right: 0; left: auto; }
 
         .petal-half::after {
             content: '';
@@ -1009,15 +1016,9 @@
             z-index: 5;
         }
 
-        .petal-half.left::after {
-            right: 0;
-        }
+        .petal-half.left::after { right: 0; }
+        .petal-half.right::after { left: 0; }
 
-        .petal-half.right::after {
-            left: 0;
-        }
-
-        /* --- MAIN GALLERY: SCATTERED DIAGONAL PORTRAIT FRAMES --- */
         .main-gallery {
             position: fixed;
             inset: 0;
@@ -1033,6 +1034,7 @@
             visibility: hidden;
             pointer-events: none;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
             transition: opacity 0.5s ease;
         }
@@ -1279,7 +1281,6 @@
             box-shadow: 0 14px 30px rgba(140, 29, 64, 0.26);
         }
 
-        /* --- FOLDED PAPER UNROLL LETTER OVERLAY --- */
         .letter-overlay {
             position: fixed;
             inset: 0;
@@ -1295,6 +1296,7 @@
             pointer-events: none;
             transition: opacity 0.45s ease, visibility 0.45s ease;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
         }
 
@@ -1377,6 +1379,7 @@
         .paper-sheet-inner {
             padding: clamp(22px, 4vw, 38px) clamp(20px, 4.5vw, 42px) clamp(24px, 4vw, 34px);
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             max-height: 76vh;
             touch-action: pan-y;
         }
@@ -1455,7 +1458,6 @@
             box-shadow: 0 8px 20px rgba(140, 29, 64, 0.3);
         }
 
-        /* --- FAST FLY-IN PORTRAIT PHOTO STAGE OVERLAY --- */
         .photo-stage-backdrop {
             position: fixed;
             inset: 0;
@@ -1703,7 +1705,7 @@
                 <button class="btn-choice btn-yes" id="btnYes">Yes</button>
                 <button class="btn-choice btn-no" id="btnNo">No</button>
                 <div class="cat-pic-diamond" id="catPic">
-                    <img src="https://i.ibb.co/20hGtYJ9/cat.jpg" alt="cat">
+                    <img src="https://i.ibb.co/20hGtYJ9/cat.jpg" alt="cat" referrerpolicy="no-referrer">
                 </div>
             </div>
         </div>
@@ -1711,7 +1713,6 @@
 
     <div class="autumn-leaves-layer" id="autumnLeavesLayer"></div>
 
-    <!-- Gift scene -->
     <div class="gift-scene" id="giftScene">
         <div class="gift-box-wrap" id="giftBoxWrap">
             <svg class="gift-svg" viewBox="0 0 220 220" fill="none">
@@ -1754,27 +1755,24 @@
         </div>
     </div>
 
-    <!-- Petal carpet fill layer -->
     <div class="petal-carpet-layer" id="petalCarpetLayer"></div>
     <div class="rose-final-caption" id="roseFinalCaption">Mine, always ❤️</div>
 
-    <!-- END SEQUENCE -->
     <button class="open-stage-btn" id="openStageBtn">OPEN? ❤️</button>
     <div class="loading-db-text" id="loadingDbText">Loading database...</div>
 
     <div class="ugly-frames-wrap" id="uglyFramesWrap">
         <div class="photo-frame-blank frame-tl" data-caption="Memory 01">
-            <img src="https://i.ibb.co/Q3Zvh7XF/Screenshot-2026-12-07-020129.png" alt="Screenshot 2026-12-07">
+            <img src="https://i.ibb.co/Q3Zvh7XF/Screenshot-2026-12-07-020129.png" alt="Screenshot 2026-12-07" referrerpolicy="no-referrer" decoding="async">
         </div>
         <div class="photo-frame-blank frame-br" data-caption="Memory 02">
-            <img src="https://i.ibb.co/MYfMZ4S/Screenshot-2026-12-15-211419.png" alt="Screenshot 2026-12-15">
+            <img src="https://i.ibb.co/MYfMZ4S/Screenshot-2026-12-15-211419.png" alt="Screenshot 2026-12-15" referrerpolicy="no-referrer" decoding="async">
         </div>
     </div>
 
     <div class="solly-text" id="sollyText">Solly galti hogayi 😭</div>
     <div class="digging-text" id="diggingText">digging deep into database...</div>
 
-    <!-- Main gallery: starts centered, docks to top-middle, reveals 6 diagonal portrait frames -->
     <div class="main-gallery" id="mainGallery">
         <div class="gallery-header">
             <div class="gallery-title">Our Gallery</div>
@@ -1829,7 +1827,6 @@
         <button class="continue-gallery-btn" id="continueGalleryBtn">Continue 💌</button>
     </div>
 
-    <!-- Folded paper unroll letter overlay -->
     <div class="letter-overlay" id="letterOverlay">
         <div class="paper-scroll-wrap">
             <div class="paper-roller"></div>
@@ -1847,7 +1844,6 @@
 
     <div class="photo-stage-backdrop" id="photoStageBackdrop"></div>
 
-    <!-- Petal wall split halves -->
     <div class="petal-split-wrap" id="petalSplitWrap">
         <div class="petal-half left" id="petalHalfLeft">
             <div class="petal-half-inner" id="petalHalfLeftInner"></div>
@@ -1959,6 +1955,7 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
             updateHeartPos();
         }
         window.addEventListener('resize', resize);
+        window.addEventListener('orientationchange', () => setTimeout(resize, 180));
 
         const bowPos = { x: 0, y: 0 };
         let heartCenter = { x: 0, y: 0 };
@@ -2020,6 +2017,11 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
 
         const preloadCache = new Map();
 
+        function mediaFallback(media, card) {
+            media.classList.remove('has-photo');
+            card.classList.add('settled');
+        }
+
         function hydrateGallerySlots() {
             const cards = galleryGrid.querySelectorAll('.photo-frame-card');
             cards.forEach((card, i) => {
@@ -2032,9 +2034,18 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
                 captionEl.textContent = item.caption || `Memory 0${i + 1}`;
                 if (placeholderEl) placeholderEl.textContent = item.caption || `Frame 0${i + 1}`;
 
-                img.removeAttribute('src');
+                img.referrerPolicy = 'no-referrer';
+                img.decoding = 'async';
                 img.alt = item.alt || item.caption || `Gallery Photo ${i + 1}`;
-                media.classList.remove('has-photo');
+                img.onload = () => {
+                    if (img.naturalWidth > 0) media.classList.add('has-photo');
+                };
+                img.onerror = () => mediaFallback(media, card);
+
+                if (item.src && item.src.trim()) {
+                    img.src = item.src.trim();
+                    if (img.complete && img.naturalWidth > 0) media.classList.add('has-photo');
+                }
                 card.classList.remove('settled');
             });
         }
@@ -2047,16 +2058,17 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
 
             const promise = new Promise(resolve => {
                 const probe = new Image();
+                probe.referrerPolicy = 'no-referrer';
                 let done = false;
                 const finish = ok => {
                     if (done) return;
                     done = true;
                     resolve(ok);
                 };
-                probe.onload = () => finish(true);
+                probe.onload = () => finish(probe.naturalWidth > 0);
                 probe.onerror = () => finish(false);
                 probe.src = key;
-                setTimeout(() => finish(probe.complete && probe.naturalWidth > 0), 2200);
+                setTimeout(() => finish(probe.complete && probe.naturalWidth > 0), 8000);
             });
             preloadCache.set(key, promise);
             return promise;
@@ -2080,13 +2092,14 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
                 const targetImg = card.querySelector('img');
                 const targetRect = targetMedia.getBoundingClientRect();
 
-                const loaded = await preloadPhoto(item.src);
+                await preloadPhoto(item.src);
 
                 const heroHeight = Math.min(window.innerHeight * 0.64, 480);
                 const heroWidth = Math.min(window.innerWidth * 0.72, heroHeight * 0.72);
                 const heroLeft = (window.innerWidth - heroWidth) / 2;
                 const heroTop = (window.innerHeight - heroHeight) / 2;
                 const entryTilt = (item.tilt || 0) * 0.5;
+                const trimmedSrc = (item.src || '').trim();
 
                 const flyer = document.createElement('div');
                 flyer.className = 'flying-photo-frame';
@@ -2099,8 +2112,8 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
 
                 flyer.innerHTML = `
                     <div class="flying-photo-media">
-                        ${loaded
-                            ? `<img src="${item.src.trim()}" alt="${item.alt || item.caption || ''}">`
+                        ${trimmedSrc
+                            ? `<img src="${trimmedSrc}" alt="${item.alt || item.caption || ''}" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'">`
                             : `<div class="flying-photo-placeholder"><span>${item.caption || `Frame 0${slotIndex + 1}`}</span></div>`
                         }
                     </div>
@@ -2130,15 +2143,21 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
                     flyer.style.transform = `translate3d(${targetRect.left}px, ${targetRect.top}px, 0) rotate(${targetTilt}deg) scale(${scaleX}, ${scaleY})`;
 
                     setTimeout(() => {
-                        if (loaded) {
+                        if (trimmedSrc) {
+                            targetImg.referrerPolicy = 'no-referrer';
+                            targetImg.decoding = 'async';
                             targetImg.onload = () => {
-                                targetMedia.classList.add('has-photo');
-                                card.classList.add('settled');
+                                if (targetImg.naturalWidth > 0) {
+                                    targetMedia.classList.add('has-photo');
+                                    card.classList.add('settled');
+                                }
                             };
                             targetImg.onerror = () => {
                                 mediaFallback(targetMedia, card);
                             };
-                            targetImg.src = item.src.trim();
+                            if (targetImg.src !== trimmedSrc) {
+                                targetImg.src = trimmedSrc;
+                            }
                             if (targetImg.complete && targetImg.naturalWidth > 0) {
                                 targetMedia.classList.add('has-photo');
                                 card.classList.add('settled');
@@ -2157,11 +2176,6 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
                     }, 460);
                 }, 700);
             });
-        }
-
-        function mediaFallback(media, card) {
-            media.classList.remove('has-photo');
-            card.classList.add('settled');
         }
 
         async function runGalleryFlyInSequence() {
@@ -2526,16 +2540,18 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
 
         function getPointerPos(e) {
             const rect = canvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+            const clientX = touch ? touch.clientX : e.clientX;
+            const clientY = touch ? touch.clientY : e.clientY;
             return { x: clientX - rect.left, y: clientY - rect.top };
         }
 
         function startDrag(e) {
             if (isShot || isBroken) return;
+            if (e.touches) e.preventDefault();
             const pos = getPointerPos(e);
             const distToBow = Math.hypot(pos.x - bowPos.x, pos.y - bowPos.y);
-            const grabRadius = width < 600 ? 260 : 220;
+            const grabRadius = Math.max(260, Math.min(width, height) * 0.45);
             if (distToBow < grabRadius) {
                 isDragging = true;
                 dragStart = pos;
