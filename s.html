@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>For You ❤️</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
@@ -38,7 +38,7 @@
 
         .top-text {
             position: absolute;
-            top: 12%;
+            top: calc(env(safe-area-inset-top, 0px) + 10%);
             width: 100%;
             text-align: center;
             font-size: clamp(0.95rem, 3.5vw, 1.4rem);
@@ -56,7 +56,7 @@
 
         .bottom-text {
             position: absolute;
-            bottom: 9%;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 8%);
             width: 100%;
             text-align: center;
             font-size: clamp(0.65rem, 2.2vw, 0.85rem);
@@ -258,8 +258,7 @@
             pointer-events: none;
             opacity: 0;
             transition: opacity 1.2s ease;
-            height: 72%;
-            top: 14%;
+            padding: 0 20px;
         }
 
         .final-scene-overlay.show {
@@ -267,8 +266,6 @@
         }
 
         .scene-top-text {
-            position: absolute;
-            top: 8%;
             width: 100%;
             text-align: center;
             font-family: 'Playfair Display', 'Georgia', serif;
@@ -278,6 +275,7 @@
             color: rgba(255, 255, 255, 0.92);
             letter-spacing: 0.4px;
             text-shadow: 0 2px 8px rgba(90, 0, 35, 0.4);
+            margin-bottom: 1.2vh;
         }
 
         .scene-love-text {
@@ -288,7 +286,6 @@
             line-height: 0.98;
             text-align: center;
             text-shadow: 0 3px 14px rgba(100, 0, 40, 0.35);
-            margin-top: 2.5vh;
         }
 
         .scene-divider {
@@ -457,7 +454,7 @@
         @media (max-width: 780px), (orientation: portrait) and (max-width: 900px) {
             .tree-card {
                 left: 50%;
-                bottom: 5%;
+                bottom: calc(env(safe-area-inset-bottom, 0px) + 5%);
                 transform: translate(-50%, 14px);
                 width: min(440px, 90vw);
             }
@@ -743,7 +740,7 @@
 
         .rose-final-caption {
             position: absolute;
-            bottom: 7%;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 7%);
             left: 50%;
             transform: translateX(-50%) translateY(12px);
             z-index: 98;
@@ -1029,13 +1026,12 @@
             align-items: center;
             justify-content: flex-start;
             text-align: center;
-            padding: 18px 20px 44px;
+            padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px calc(env(safe-area-inset-bottom, 0px) + 64px);
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            touch-action: pan-y;
             transition: opacity 0.5s ease;
         }
 
@@ -1043,6 +1039,13 @@
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
+        }
+
+        .main-gallery,
+        .main-gallery *,
+        .letter-overlay,
+        .letter-overlay * {
+            touch-action: pan-y !important;
         }
 
         .gallery-header {
@@ -1072,7 +1075,7 @@
         }
 
         .main-gallery.docked .gallery-header {
-            top: 14px;
+            top: calc(env(safe-area-inset-top, 0px) + 12px);
             transform: translate(-50%, 0) scale(0.64);
             padding: 5px 24px;
             background: rgba(255, 250, 252, 0.92);
@@ -1111,7 +1114,7 @@
         .gallery-grid {
             width: min(860px, 92vw);
             margin-top: 84px;
-            padding: 16px 10px 24px;
+            padding: 16px 10px 18px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: clamp(22px, 3vw, 38px) clamp(20px, 3vw, 36px);
@@ -1252,7 +1255,8 @@
         }
 
         .continue-gallery-btn {
-            margin-top: 10px;
+            margin-top: 12px;
+            margin-bottom: 24px;
             padding: 13px 38px;
             border-radius: 999px;
             border: 2px solid rgba(140, 29, 64, 0.28);
@@ -1268,6 +1272,7 @@
             transform: translateY(12px);
             pointer-events: none;
             transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            flex-shrink: 0;
         }
 
         .continue-gallery-btn.show {
@@ -1297,7 +1302,6 @@
             transition: opacity 0.45s ease, visibility 0.45s ease;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            touch-action: pan-y;
         }
 
         .letter-overlay.show {
@@ -1381,7 +1385,6 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             max-height: 76vh;
-            touch-action: pan-y;
         }
 
         .paper-seal {
@@ -1558,8 +1561,9 @@
         @media (max-width: 720px) {
             .gallery-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                margin-top: 76px;
-                gap: 20px 16px;
+                margin-top: 74px;
+                gap: 18px 14px;
+                padding-bottom: 12px;
             }
         }
 
