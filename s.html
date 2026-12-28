@@ -1250,10 +1250,6 @@
             text-overflow: ellipsis;
         }
 
-        .photo-frame-card.settled .photo-frame-media img {
-            opacity: 1;
-        }
-
         .continue-gallery-btn {
             margin-top: 12px;
             margin-bottom: 24px;
@@ -2041,15 +2037,12 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
                 img.referrerPolicy = 'no-referrer';
                 img.decoding = 'async';
                 img.alt = item.alt || item.caption || `Gallery Photo ${i + 1}`;
-                img.onload = () => {
-                    if (img.naturalWidth > 0) media.classList.add('has-photo');
-                };
-                img.onerror = () => mediaFallback(media, card);
+                img.dataset.src = (item.src || '').trim();
+                img.removeAttribute('src');
+                img.onload = null;
+                img.onerror = null;
 
-                if (item.src && item.src.trim()) {
-                    img.src = item.src.trim();
-                    if (img.complete && img.naturalWidth > 0) media.classList.add('has-photo');
-                }
+                media.classList.remove('has-photo');
                 card.classList.remove('settled');
             });
         }
@@ -2159,9 +2152,7 @@ I LOVEEEEEEEEEE YOUUUUUUU MY BACCHUUUUUUUU😘😘😘😘😘😘`;
                             targetImg.onerror = () => {
                                 mediaFallback(targetMedia, card);
                             };
-                            if (targetImg.src !== trimmedSrc) {
-                                targetImg.src = trimmedSrc;
-                            }
+                            targetImg.src = trimmedSrc;
                             if (targetImg.complete && targetImg.naturalWidth > 0) {
                                 targetMedia.classList.add('has-photo');
                                 card.classList.add('settled');
