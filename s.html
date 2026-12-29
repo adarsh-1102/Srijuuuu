@@ -26,9 +26,12 @@
 
         body.gallery-open,
         body.gallery-open html {
-            overflow: auto;
+            overflow-x: hidden;
+            overflow-y: auto;
             height: auto;
+            min-height: 100%;
             touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
         }
 
         .intro-bg {
@@ -1008,7 +1011,7 @@
         .petal-half.left::after { right: 0; }
         .petal-half.right::after { left: 0; }
 
-        /* --- MAIN GALLERY: NORMAL DOCUMENT FLOW SCROLLING (NO FIXED SCROLL TRAP) --- */
+        /* --- MAIN GALLERY: NORMAL DOCUMENT FLOW SCROLLING (FIXED FOR MOBILE/TAB) --- */
         .main-gallery {
             display: none;
             position: relative;
@@ -1022,6 +1025,7 @@
             text-align: center;
             padding: 18px clamp(12px, 3vw, 28px) 72px;
             touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
         }
 
         .main-gallery.show {
@@ -2109,7 +2113,6 @@
             canvas.style.pointerEvents = 'none';
             canvas.style.display = 'none';
 
-            // Hide earlier full-screen stages so they never sit over normal page scroll
             [
                 introBg, heartContainer, messageContainer, blackout, centerDot,
                 colorReveal, finalSceneOverlay, whiteDot, lightPinkReveal,
@@ -2120,6 +2123,7 @@
             });
 
             document.body.classList.add('gallery-open');
+            document.documentElement.classList.add('gallery-open');
             window.scrollTo(0, 0);
             mainGallery.classList.remove('docked');
             mainGallery.classList.add('show');
