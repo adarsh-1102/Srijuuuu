@@ -1426,109 +1426,33 @@
             box-shadow: 0 8px 20px rgba(140, 29, 64, 0.3);
         }
 
-        /* --- FLY-IN PORTRAIT PHOTO STAGE OVERLAY --- */
         .photo-stage-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 112;
-            background: rgba(58, 16, 30, 0.28);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.28s ease;
-        }
-
-        .photo-stage-backdrop.show {
-            opacity: 1;
-        }
-
-        .flying-photo-frame {
-            position: fixed;
-            z-index: 115;
-            background: #fffdf9;
-            padding: 12px 12px 38px;
-            border-radius: 16px;
-            border: 2px solid rgba(180, 110, 95, 0.34);
-            box-shadow:
-                0 28px 65px rgba(55, 10, 26, 0.42),
-                0 6px 16px rgba(55, 10, 26, 0.2);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            pointer-events: none;
-            transform-origin: top left;
-            will-change: transform, width, height, padding, border-radius, opacity;
-        }
-
-        .flying-photo-frame::before {
-            content: '';
-            position: absolute;
-            top: -6px;
-            left: 50%;
-            transform: translateX(-50%) rotate(-1.5deg);
-            width: 64px;
-            height: 16px;
-            background: rgba(255, 224, 232, 0.9);
-            border: 1px solid rgba(180, 110, 95, 0.2);
-            border-radius: 4px;
-            z-index: 3;
-        }
-
-        .flying-photo-media {
-            position: relative;
-            flex: 1;
-            width: 100%;
-            border-radius: 10px;
-            overflow: hidden;
-            background: linear-gradient(145deg, #f9e8ee 0%, #f3d6e0 55%, #ebd0d9 100%);
-            border: 1px solid rgba(140, 29, 64, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .flying-photo-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .flying-photo-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            color: #8c1d40;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-style: italic;
-            font-size: clamp(1rem, 2.2vw, 1.4rem);
-        }
-
-        .flying-photo-caption {
-            margin-top: 7px;
-            text-align: center;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-style: italic;
-            font-weight: 700;
-            font-size: clamp(0.85rem, 1.6vw, 1.15rem);
-            color: #7a3b4d;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: opacity 0.2s ease;
-        }
-
-        .flying-photo-frame.docking .flying-photo-caption {
-            opacity: 0;
+            display: none;
         }
 
         /* Tablets (portrait & landscape) */
-        @media (max-width: 1024px) {
+        @media (min-width: 641px) and (max-width: 1180px) {
             .gallery-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 18px 14px;
+                width: min(980px, 94vw);
+                margin-top: 72px;
+                gap: 18px 16px;
+            }
+            .photo-frame-blank {
+                width: clamp(140px, 24vw, 210px);
+                height: clamp(185px, 32vw, 285px);
+            }
+            .frame-tl {
+                top: 10%;
+                left: 5%;
+            }
+            .frame-br {
+                bottom: 10%;
+                right: 5%;
+            }
+            .main-gallery.docked .gallery-header {
+                top: 10px;
+                transform: translate(-50%, 0) scale(0.6);
             }
         }
 
@@ -1764,7 +1688,7 @@
     <div class="solly-text" id="sollyText">Solly galti hogayi 😭</div>
     <div class="digging-text" id="diggingText">digging deep into database...</div>
 
-    <!-- Main gallery: 20 local PNG photos (11.png - 30.png), responsive across phone/tablet/desktop -->
+    <!-- Main gallery: 28 local PNG photos (11.png - 38.png), responsive across phone/tablet/desktop -->
     <div class="main-gallery" id="mainGallery">
         <div class="gallery-header">
             <div class="gallery-title">Our Gallery</div>
@@ -1809,8 +1733,13 @@
     <canvas id="gameCanvas"></canvas>
 
     <script>
-        const TILTS = [-6, 4.5, -5, 5.5, -4, 6, -4.5, 5, -5.5, 4, -6, 4.5, -3.5, 5.5, -5, 4, -6, 5, -4.5, 6];
-        const GALLERY_PHOTOS = Array.from({ length: 20 }, (_, i) => {
+        const TILTS = [
+            -6, 4.5, -5, 5.5, -4, 6, -4.5, 5, -5.5, 4,
+            -6, 4.5, -3.5, 5.5, -5, 4, -6, 5, -4.5, 6,
+            -5, 4, -5.5, 4.5, -4, 5, -6, 3.5
+        ];
+
+        const GALLERY_PHOTOS = Array.from({ length: 28 }, (_, i) => {
             const num = 11 + i;
             return {
                 src: `${num}.png`,
@@ -1955,7 +1884,7 @@
 
                 const img = document.createElement('img');
                 img.alt = item.alt;
-                img.loading = 'lazy';
+                img.loading = 'eager';
                 img.decoding = 'async';
 
                 const captionEl = document.createElement('div');
@@ -1994,7 +1923,7 @@
         }
 
         function preloadAllGalleryPhotos() {
-            GALLERY_PHOTOS.slice(0, 8).forEach(item => preloadPhoto(item.src));
+            GALLERY_PHOTOS.forEach(item => preloadPhoto(item.src));
         }
 
         function sleep(ms) {
@@ -2023,102 +1952,22 @@
             }
         }
 
-        function animatePhotoIntoSlot(slotIndex) {
-            return new Promise(async resolve => {
-                const card = galleryGrid.querySelector(`.photo-frame-card[data-slot="${slotIndex}"]`);
-                if (!card) return resolve();
-
-                const item = GALLERY_PHOTOS[slotIndex];
-                const targetMedia = card.querySelector('.photo-frame-media');
-                const targetRect = targetMedia.getBoundingClientRect();
-                const loaded = await preloadPhoto(item.src);
-
-                const heroHeight = Math.min(window.innerHeight * 0.58, 430);
-                const heroWidth = Math.min(window.innerWidth * 0.72, heroHeight * 0.72);
-                const heroLeft = (window.innerWidth - heroWidth) / 2;
-                const heroTop = (window.innerHeight - heroHeight) / 2;
-                const entryTilt = (item.tilt || 0) * 0.5;
-
-                const flyer = document.createElement('div');
-                flyer.className = 'flying-photo-frame';
-                flyer.style.left = '0px';
-                flyer.style.top = '0px';
-                flyer.style.width = heroWidth + 'px';
-                flyer.style.height = heroHeight + 'px';
-                flyer.style.opacity = '0';
-                flyer.style.transform = `translate3d(${heroLeft}px, ${heroTop + 18}px, 0) rotate(${entryTilt}deg) scale(0.94)`;
-
-                flyer.innerHTML = `
-                    <div class="flying-photo-media">
-                        ${loaded
-                            ? `<img src="${item.src.trim()}" alt="${item.alt}">`
-                            : `<div class="flying-photo-placeholder"><span>${item.caption}</span></div>`
-                        }
-                    </div>
-                    <div class="flying-photo-caption">${item.caption}</div>
-                `;
-
-                document.body.appendChild(flyer);
-
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        flyer.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
-                        flyer.style.opacity = '1';
-                        flyer.style.transform = `translate3d(${heroLeft}px, ${heroTop}px, 0) rotate(${entryTilt * 0.4}deg) scale(1)`;
-                    });
-                });
-
-                setTimeout(() => {
-                    const scaleX = targetRect.width / heroWidth;
-                    const scaleY = targetRect.height / heroHeight;
-                    const targetTilt = item.tilt || 0;
-
-                    flyer.classList.add('docking');
-                    flyer.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), border-radius 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease';
-                    flyer.style.padding = '0px';
-                    flyer.style.borderRadius = '6px';
-                    flyer.style.boxShadow = '0 6px 14px rgba(70, 15, 35, 0.14)';
-                    flyer.style.transform = `translate3d(${targetRect.left}px, ${targetRect.top}px, 0) rotate(${targetTilt}deg) scale(${scaleX}, ${scaleY})`;
-
-                    setTimeout(() => {
-                        setCardImage(card, item, loaded);
-                        flyer.style.transition = 'opacity 0.12s ease';
-                        flyer.style.opacity = '0';
-
-                        setTimeout(() => {
-                            flyer.remove();
-                            resolve();
-                        }, 130);
-                    }, 400);
-                }, 480);
-            });
-        }
-
         async function runGalleryFlyInSequence() {
             if (galleryFlyInStarted) return;
             galleryFlyInStarted = true;
 
-            await sleep(250);
-            photoStageBackdrop.classList.add('show');
-
-            const flyCount = Math.min(6, GALLERY_PHOTOS.length);
-            for (let i = 0; i < flyCount; i++) {
-                await animatePhotoIntoSlot(i);
-                await sleep(55);
-            }
-
             photoStageBackdrop.classList.remove('show');
 
-            for (let i = flyCount; i < GALLERY_PHOTOS.length; i++) {
-                const card = galleryGrid.querySelector(`.photo-frame-card[data-slot="${i}"]`);
+            const cards = galleryGrid.querySelectorAll('.photo-frame-card');
+            cards.forEach((card, i) => {
                 const item = GALLERY_PHOTOS[i];
-                if (card && item) {
-                    preloadPhoto(item.src).then(ok => setCardImage(card, item, ok));
-                }
-                await sleep(45);
-            }
+                if (!item) return;
+                const img = card.querySelector('img');
+                img.loading = 'eager';
+                preloadPhoto(item.src).then(ok => setCardImage(card, item, ok));
+            });
 
-            await sleep(300);
+            await sleep(450);
             continueGalleryBtn.classList.add('show');
         }
 
