@@ -13,7 +13,6 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
-            touch-action: none;
         }
 
         body, html {
@@ -22,6 +21,14 @@
             overflow: hidden;
             font-family: 'Georgia', serif;
             background: #000;
+            touch-action: none;
+        }
+
+        body.gallery-open,
+        body.gallery-open html {
+            overflow: auto;
+            height: auto;
+            touch-action: pan-y;
         }
 
         .intro-bg {
@@ -1001,37 +1008,24 @@
         .petal-half.left::after { right: 0; }
         .petal-half.right::after { left: 0; }
 
-        /* --- MAIN GALLERY: RESPONSIVE FOR PHONE, TABLET & DESKTOP --- */
+        /* --- MAIN GALLERY: NORMAL DOCUMENT FLOW SCROLLING (NO FIXED SCROLL TRAP) --- */
         .main-gallery {
-            position: fixed;
-            inset: 0;
+            display: none;
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
             z-index: 108;
             background: radial-gradient(circle at 50% 50%, #fff7f9 0%, #ffe9f0 50%, #ffd8e6 100%);
-            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
             text-align: center;
-            padding: 18px clamp(12px, 3vw, 28px) 64px;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior: contain;
+            padding: 18px clamp(12px, 3vw, 28px) 72px;
             touch-action: pan-y;
-            transition: opacity 0.5s ease;
         }
 
         .main-gallery.show {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .main-gallery,
-        .main-gallery * {
-            touch-action: pan-y;
+            display: flex;
         }
 
         .gallery-header {
@@ -1106,14 +1100,12 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: clamp(18px, 2.4vw, 30px) clamp(14px, 2.2vw, 26px);
             opacity: 0;
-            transform: translateY(20px) scale(0.97);
-            transition: opacity 0.55s ease 0.12s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+            transition: opacity 0.55s ease 0.12s;
             pointer-events: none;
         }
 
         .main-gallery.docked .gallery-grid {
             opacity: 1;
-            transform: translateY(0) scale(1);
             pointer-events: auto;
         }
 
@@ -1132,8 +1124,8 @@
             flex-direction: column;
             overflow: visible;
             opacity: 0;
-            transform: translateY(16px) rotate(var(--tilt));
-            transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            transform: rotate(var(--tilt));
+            transition: opacity 0.4s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .photo-frame-card::before {
@@ -1153,7 +1145,6 @@
 
         .main-gallery.docked .photo-frame-card {
             opacity: 1;
-            transform: translateY(0) rotate(var(--tilt));
         }
 
         .photo-frame-card:hover {
@@ -1228,7 +1219,7 @@
         }
 
         .continue-gallery-btn {
-            margin-top: 12px;
+            margin-top: 16px;
             padding: 13px 38px;
             border-radius: 999px;
             border: 2px solid rgba(140, 29, 64, 0.28);
@@ -1241,14 +1232,12 @@
             cursor: pointer;
             box-shadow: 0 10px 24px rgba(140, 29, 64, 0.18);
             opacity: 0;
-            transform: translateY(12px);
             pointer-events: none;
-            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            transition: opacity 0.55s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .continue-gallery-btn.show {
             opacity: 1;
-            transform: translateY(0);
             pointer-events: auto;
         }
 
@@ -1841,6 +1830,7 @@
         let galleryFlyInStarted = false;
         let typingTimer = null;
         let unrollTimer = null;
+        let animFrameId = null;
 
         let arrow = { x: 0, y: 0, vx: 0, vy: 0, angle: 0, active: false };
         let particles = [];
@@ -2111,6 +2101,30 @@
             startPetalCarpet();
         });
 
+        function unlockNormalDocumentScrollForGallery() {
+            if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+            canvas.style.pointerEvents = 'none';
+            canvas.style.display = 'none';
+
+            // Hide earlier full-screen stages so they never sit over normal page scroll
+            [
+                introBg, heartContainer, messageContainer, blackout, centerDot,
+                colorReveal, finalSceneOverlay, whiteDot, lightPinkReveal,
+                floatingHeartsLayer, treeScene, autumnLeavesLayer, giftScene,
+                petalCarpetLayer, roseFinalCaption, uglyFramesWrap, sollyText, diggingText
+            ].forEach(el => {
+                if (el) el.style.display = 'none';
+            });
+
+            document.body.classList.add('gallery-open');
+            window.scrollTo(0, 0);
+            mainGallery.classList.remove('docked');
+            mainGallery.classList.add('show');
+        }
+
         openStageBtn.addEventListener('click', () => {
             openStageBtn.classList.add('hide');
             roseFinalCaption.classList.remove('show');
@@ -2137,17 +2151,7 @@
 
                         setTimeout(() => {
                             diggingText.classList.remove('show');
-                            canvas.style.pointerEvents = 'none';
-                            canvas.style.touchAction = 'auto';
-                            mainGallery.classList.remove('docked');
-                            mainGallery.classList.add('show');
-
-                            petalCarpetLayer.querySelectorAll('.carpet-petal').forEach(el => {
-                                const targetY = el.style.getPropertyValue('--targetY');
-                                el.style.animation = 'none';
-                                el.style.opacity = '1';
-                                el.style.transform = `translate3d(0, ${targetY}, 0) rotate(0deg)`;
-                            });
+                            unlockNormalDocumentScrollForGallery();
 
                             const frozenHTML = petalCarpetLayer.innerHTML;
                             petalHalfLeftInner.innerHTML = frozenHTML;
@@ -2159,7 +2163,6 @@
                             petalHalfRight.style.transform = 'translate3d(0, 0, 0)';
 
                             petalSplitWrap.classList.add('active');
-                            petalCarpetLayer.style.opacity = '0';
 
                             requestAnimationFrame(() => {
                                 requestAnimationFrame(() => {
@@ -2716,7 +2719,7 @@
 
             updateParticles();
 
-            requestAnimationFrame(animate);
+            animFrameId = requestAnimationFrame(animate);
         }
 
         animate();
